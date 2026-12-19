@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper,openany,twoside]{report}
+
+% Include packages
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{newlfont}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage[square,numbers,sort]{natbib}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{geometry}
+
+% Format document
+
+\bibliographystyle{unsrtnat}
+
+\lstset{frame=single,breaklines=true}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+\oddsidemargin=30pt
+\evensidemargin=20pt
+
+\pagestyle{fancy}\addtolength{\headwidth}{20pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection \ #1}{}}
+\rhead[\fancyplain{}{\bfseries\leftmark}]{\fancyplain{}{\bfseries\thepage}}
+\cfoot{}
+
+\linespread{1.3}
+
+\graphicspath{{./img/}}
+
+\usemintedstyle{borland}
+\renewcommand\theFancyVerbLine{\textcolor{gray}{\sffamily\arabic{FancyVerbLine}}}
+\providecommand*{\listingautorefname}{Listing}
+
+% Custom commands
+
+% Numbered chapter
+\newcommand{\nchapter}[1]{
+  \clearpage{\pagestyle{empty}}
+  \chapter{#1}
+  \lhead[\fancyplain{}{\bfseries\thepage}]{\fancyplain{}{\bfseries\rightmark}}
+  \rhead[\fancyplain{}{\bfseries\rightmark}]{\fancyplain{}{\bfseries\thepage}}
+}
+
+% Un-numbered chapter
+\newcommand{\unchapter}[1]{
+  \clearpage{\pagestyle{empty}}
+  \chapter*{#1}
+  \rhead[\fancyplain{}{\bfseries #1}]{\fancyplain{}{\bfseries\thepage}}
+  \lhead[\fancyplain{}{\bfseries\thepage}]{\fancyplain{}{\bfseries #1}}
+  \addcontentsline{toc}{chapter}{#1}
+}
+
+% Un-numbered section
+\newcommand{\unsection}[1]{
+  \section*{#1}
+  \addcontentsline{toc}{section}{#1}
+}
+
+% Full ref
+\newcommand*{\fullref}[1]{\hyperref[{#1}]{\ref*{#1} \nameref*{#1}}}
+
+% TODO
+\newcommand\todo[1]{\textcolor{red}{[TODO] #1}}
+
+\begin{document}
+
+\input{front-matter/title-page.tex}
+
+% --------------------
+% START OF BLOCK TO DELETE AFTER CREATING YOUR OWN LATEX PROJECT
+
+\unchapter{Creating the \LaTeX{} Manuscript}
+
+To work on Overleaf, select \textbf{File → Make a copy} while on the page of this template. Alternatively, you can work locally and/or with other tools by downloading the template source code from \textbf{File → Download as source (.zip)}.
+
+Once the project has been created, open the \textbf{main.tex} file and delete this chapter.
+
+% END OF BLOCK TO DELETE AFTER CREATING YOUR OWN LATEX PROJECT
+% --------------------
+
+\input{front-matter/00-dedication.tex}
+
+\pagenumbering{roman}
+
+\input{front-matter/00-introduction.tex}
+
+\tableofcontents
+
+\rhead[\fancyplain{}{\bfseries\leftmark}]{\fancyplain{}{\bfseries\thepage}}
+\lhead[\fancyplain{}{\bfseries\thepage}]{\fancyplain{}{\bfseries Contents}}
+
+\clearpage{\pagestyle{empty}}
+
+\pagenumbering{arabic}
+
+\input{main-matter/01-chapter.tex}
+\input{main-matter/02-chapter.tex}
+\input{main-matter/03-chapter.tex}
+
+\input{back-matter/conclusions.tex}
+\input{back-matter/bibliography.tex}
+\input{back-matter/acknowledgements.tex}
+
+\end{document}

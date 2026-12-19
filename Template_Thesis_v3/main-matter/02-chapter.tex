@@ -1,0 +1,86 @@
+\nchapter{Analysis and Design}
+
+\section{Examples of \LaTeX{} Usage}
+
+\todo{
+This is a TODO
+}
+
+\subsection{Subsection Title}
+
+\subsubsection{Subsubsection Title}
+
+\subsection{Figure Example}
+
+\begin{figure}[H]
+\includegraphics[width=\textwidth]{navile_district_planimetry.jpeg}
+\caption{Map of the Navile district.}
+\label{fig:navile_district_planimetry}
+\end{figure}
+
+\subsection{Code Snippet Example}
+
+\begin{listing}[ht]
+\begin{minted}[breaklines,breakanywhere,fontsize=\footnotesize,linenos]{typescript}
+import { AllowNull, Column, HasMany, Model, Table } from "sequelize-typescript"
+import Floor from "./Floor"
+
+@Table
+export default class Building extends Model {
+
+  @AllowNull(false)
+  @Column
+  code!: string
+
+  @AllowNull(false)
+  @Column
+  name!: string
+
+  @Column
+  description!: string
+
+  @HasMany(() => Floor)
+  floors!: Floor[]
+}
+\end{minted}
+\caption{The Building table model, written in TypeScript with the Sequelize library.}
+\label{lst:db_model}
+\end{listing}
+
+\subsection{Table Example}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|X|}
+  \hline
+  \textbf{Endpoint} & \textbf{GET} \texttt{/api/legend} \\
+  \hline
+  \textbf{Response} & Array of Legend\\
+  \hline\hline
+  \textbf{Endpoint} & \textbf{GET} \texttt{/api/buildings} \\
+  \hline
+  \textbf{Response} & Array of Building\\
+  \hline\hline
+  \textbf{Endpoint} & \textbf{GET} \texttt{/api/spaces} \\
+  \hline
+  \textbf{Query} & \texttt{isKiosk} (optional): filters kiosks only \\
+  \hline
+  \textbf{Response} & Array of Space\\
+  \hline\hline
+  \textbf{Endpoint} & \textbf{GET} \texttt{/api/directions} \\
+  \hline
+  \textbf{Query}
+  & \makecell[l]{
+    \texttt{kioskId}: kiosk from which to provide directions \\
+    \texttt{spaceId}: space to which to provide directions
+  } \\
+  \hline
+  \textbf{Response} & Array of steps to reach the space\\
+  \hline
+\end{tabularx}
+\end{center}
+
+\subsection{Example of Citations, References and Footnotes}
+
+These are some citations \cite{Furini_2022,wrap-url-test}, and this is a footnote\footnote{\url{https://vuejs.org}}.
+
+This, instead, is a reference to Figure \ref{fig:navile_district_planimetry}. \verb|\ref{}| can also be used to reference chapters, sections, subsections, tables, etc. In practice, anything marked by \verb|\label{}|.
